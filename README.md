@@ -223,3 +223,5 @@ seed twice) → typecheck → production build → production-dependency audit.
 
 See [FLIGHTPOOL_PLAN.md](./FLIGHTPOOL_PLAN.md) for the full phase log. Next up:
 live Socket.IO location streaming, real Razorpay checkout, and SMS/WhatsApp notifications.
+#   F l i g h t P o o l  
+ 

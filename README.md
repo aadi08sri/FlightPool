@@ -3,10 +3,6 @@
 
 FlightPool is a full-stack ride-sharing platform that matches passengers on the same flight heading to the same city zone into a single verified vehicle. It uses deterministic matching to eliminate search latency and a pure-function pricing engine to ensure fair, transparent fares.
 
-![FlightPool UI Preview](https://github.com/aadi08sri/FlightPool/assets/...) <!-- Replace with an actual screenshot -->
-
-## 🚀 Key Features
-
 *   **Deterministic Matching**: Pools are keyed by `(flight, zone)`. No fuzzy search needed — riders on the same flight heading to the same zone are automatically matched into the earliest open pool.
 *   **Dynamic Pricing**: Pricing engine recalculates fares in real-time as pool members join/cancel, offering up to 40% savings.
 *   **Secure & Hardened Auth**: Implements `bcrypt` password hashing, short-lived JWTs in `HttpOnly` cookies, and double-submit CSRF protection.

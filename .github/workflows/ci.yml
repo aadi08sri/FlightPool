@@ -45,7 +45,7 @@ jobs:
         run: npx drizzle-kit push --force
 
       - name: Unit tests (pricing engine, id generators)
-        run: npx vitest run
+        run: npm test
 
       - name: Seed demo data (idempotency check)
         run: |

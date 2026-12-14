@@ -62,50 +62,41 @@ export function Landing({ zones, flights }: { zones: Zone[]; flights: Flight[] }
           />
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-40 pt-36 sm:px-8">
-          <motion.div variants={stagger} initial="hidden" animate="show" className="max-w-3xl">
-            <motion.p
-              variants={rise}
-              className="inline-flex items-center gap-2 rounded-full border border-flare/30 bg-flare/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-flare"
-            >
-              <Radar className="size-3.5" /> Now pooling at Kempegowda Intl · BLR
-            </motion.p>
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-20 pt-28 sm:px-8">
+          <div className="max-w-3xl">
+            <p className="inline-flex items-center gap-2 border border-slate-700 bg-slate-800/50 px-3 py-1 text-xs font-medium text-slate-300">
+              Airport Ridesharing Platform
+            </p>
 
-            <motion.h1
-              variants={rise}
-              className="mt-6 font-display text-[clamp(2.6rem,7vw,5.2rem)] font-semibold leading-[0.98] tracking-[-0.03em]"
-            >
-              Your flight landed.
-              <br />
-              So did a ride
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-flare to-ember"> going your way.</span>
-            </motion.h1>
+            <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-6xl">
+              Shared rides from the terminal. Transparent pricing.
+            </h1>
 
-            <motion.p variants={rise} className="mt-6 max-w-xl text-base leading-relaxed text-slate-300/90 sm:text-lg">
-              FlightPool matches riders on the same flight heading to the same zone into one
-              verified car. OTP-checked pickup, transparent zone fares, and up to 40% off when the pool fills.
-            </motion.p>
+            <p className="mt-6 max-w-xl text-lg text-slate-400">
+              FlightPool matches travelers on the same flight heading to the same city zone into a single verified vehicle. Verified drivers, fixed flat rates, and reliable scheduling.
+            </p>
 
-            <motion.div variants={rise} className="mt-9 flex flex-wrap items-center gap-3.5">
-              <Link href="/register" className="btn-primary text-base !px-7 !py-3.5">
-                Pool my next ride <ArrowRight className="size-4" />
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link href="/register" className="btn-primary">
+                Book a Ride <ArrowRight className="size-4" />
               </Link>
-              <a href="#how" className="btn-ghost text-base !px-7 !py-3.5">How pooling works</a>
-            </motion.div>
+              <a href="#how" className="btn-ghost">View Pricing</a>
+            </div>
 
-            <motion.div variants={rise} className="mt-12 flex flex-wrap gap-3">
+            <div className="mt-12 grid grid-cols-2 gap-4 border-t border-slate-800 pt-8 sm:grid-cols-4">
               {[
-                { icon: UsersRound, text: "3,100+ rides pooled" },
-                { icon: CircleDollarSign, text: "Avg ₹244 saved / ride" },
-                { icon: Timer, text: "~4 min to match" },
-                { icon: ShieldCheck, text: "OTP-verified pickups" },
-              ].map(({ icon: Icon, text }) => (
-                <span key={text} className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs text-slate-200">
-                  <Icon className="size-3.5 text-flare" /> {text}
-                </span>
+                { label: "Rides Completed", value: "3,100+" },
+                { label: "Average Savings", value: "₹240" },
+                { label: "Matching Time", value: "< 5 mins" },
+                { label: "Verification", value: "OTP-based" },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <p className="text-2xl font-semibold text-white">{stat.value}</p>
+                  <p className="text-xs text-slate-500">{stat.label}</p>
+                </div>
               ))}
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
 
         {/* Live flight ticker */}

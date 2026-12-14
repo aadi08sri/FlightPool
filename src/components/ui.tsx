@@ -5,13 +5,13 @@ import { cn } from "@/lib/cn";
 /** Brand mark used in nav + footer. */
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-flare to-ember text-ink shadow-[0_8px_24px_-8px_rgba(255,152,61,0.6)]">
-        <Plane className="size-5 -rotate-45" strokeWidth={2.4} />
+    <span className="inline-flex items-center gap-2">
+      <span className="grid size-8 place-items-center rounded bg-blue-600 text-white">
+        <Plane className="size-4 -rotate-45" strokeWidth={2} />
       </span>
       {!compact && (
-        <span className="font-display text-lg font-semibold tracking-tight">
-          Flight<span className="text-flare">Pool</span>
+        <span className="text-base font-bold tracking-tight text-white">
+          Flight<span className="text-blue-500">Pool</span>
         </span>
       )}
     </span>
@@ -63,9 +63,9 @@ export function Stat({ label, value, sub }: { label: string; value: string; sub?
 export function SectionHeading({ eyebrow, title, copy }: { eyebrow: string; title: string; copy?: string }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-flare">{eyebrow}</p>
-      <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
-      {copy && <p className="mt-3 text-sm leading-relaxed text-mist">{copy}</p>}
+      <p className="text-xs font-semibold uppercase tracking-wider text-blue-500">{eyebrow}</p>
+      <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">{title}</h2>
+      {copy && <p className="mt-3 text-sm text-slate-400">{copy}</p>}
     </div>
   );
 }
